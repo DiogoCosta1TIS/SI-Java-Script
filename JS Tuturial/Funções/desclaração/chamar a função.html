@@ -1,0 +1,26 @@
+Invocação — chamar a função para que o código seja executado
+________________________________________
+Diretamente no script:
+function ola() {
+alert("Olá!");
+}
+
+ola(); // invoca a função
+________________________________________
+Por um evento no HTML:
+<button onclick="ola()">Clica</button>
+
+<script>
+function ola() {
+alert("Olá!");
+}
+</script>
+________________________________________
+Quando a página carrega:
+<script>
+function ola() {
+alert("Olá!");
+}
+
+window.onload = ola; // invoca quando a página carrega
+</script>

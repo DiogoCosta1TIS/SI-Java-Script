@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --card: #1e1e1e;
+      --border: #2a2a2a;
+      --yellow: #f5c518;
+      --orange: #ff6b35;
+      --blue: #4fc3f7;
+      --green: #69f0ae;
+      --pink: #f48fb1;
+      --text: #e0e0e0;
+      --muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--yellow);
+      text-align: center;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 50px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .section {
+      max-width: 860px;
+      margin: 0 auto 50px auto;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      padding: 10px 18px;
+      border-radius: 6px 6px 0 0;
+      margin-bottom: 0;
+    }
+
+    .outputs .section-title  { background: var(--orange); color: #000; }
+    .variaveis .section-title { background: var(--blue); color: #000; }
+    .operadores .section-title { background: var(--green); color: #000; }
+    .comentarios .section-title { background: var(--pink); color: #000; }
+    .funcoes .section-title { background: var(--yellow); color: #000; }
+
+    .section-body {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    .item {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item:last-child { border-bottom: none; }
+
+    .item-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .outputs .item-title  { color: var(--orange); }
+    .variaveis .item-title { color: var(--blue); }
+    .operadores .item-title { color: var(--green); }
+    .comentarios .item-title { color: var(--pink); }
+    .funcoes .item-title { color: var(--yellow); }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    pre {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+
+    .kw  { color: #c792ea; }   /* keyword */
+    .fn  { color: #82aaff; }   /* function name */
+    .str { color: #c3e88d; }   /* string */
+    .num { color: #f78c6c; }   /* number */
+    .cmt { color: #546e7a; font-style: italic; } /* comment */
+    .tag { color: #f07178; }   /* html tag */
+    .atr { color: #ffcb6b; }   /* attribute */
+    .val { color: #c3e88d; }   /* value */
+    .op  { color: var(--yellow); } /* operator */
+
+    .note {
+      background: #1a1a1a;
+      border-left: 3px solid;
+      border-radius: 0 6px 6px 0;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .outputs .note   { border-color: var(--orange); }
+    .variaveis .note  { border-color: var(--blue); }
+    .operadores .note { border-color: var(--green); }
+    .comentarios .note{ border-color: var(--pink); }
+    .funcoes .note    { border-color: var(--yellow); }
+
+    .divider {
+      text-align: center;
+      color: var(--border);
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      padding: 6px 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .outputs .tag-badge  { background: #ff6b3520; color: var(--orange); border: 1px solid var(--orange); }
+    .variaveis .tag-badge { background: #4fc3f720; color: var(--blue);   border: 1px solid var(--blue); }
+    .operadores .tag-badge{ background: #69f0ae20; color: var(--green);  border: 1px solid var(--green); }
+    .comentarios .tag-badge{background: #f48fb120; color: var(--pink);   border: 1px solid var(--pink); }
+    .funcoes .tag-badge   { background: #f5c51820; color: var(--yellow); border: 1px solid var(--yellow); }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript</h1>
+<p class="subtitle">// guia de estudo completo</p>
+
+<!-- OUTPUTS -->
+<div class="section outputs">
+  <div class="section-title">📤 Outputs</div>
+  <div class="section-body">
+
+    <div class="item">
+      <div class="tag-badge">HTML</div>
+      <div class="item-title">innerHTML / innerText</div>
+      <div class="item-desc">Altera o conteúdo de um elemento HTML. <code>innerHTML</code> interpreta HTML, <code>innerText</code> mostra texto simples.</div>
+      <pre><span class="tag">&lt;p</span> <span class="atr">id</span>=<span class="val">"texto"</span><span class="tag">&gt;&lt;/p&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+  document.<span class="fn">getElementById</span>(<span class="str">"texto"</span>).innerHTML = <span class="str">"&lt;b&gt;Olá!&lt;/b&gt;"</span>; <span class="cmt">// negrito</span>
+  document.<span class="fn">getElementById</span>(<span class="str">"texto"</span>).innerText = <span class="str">"&lt;b&gt;Olá!&lt;/b&gt;"</span>; <span class="cmt">// texto literal</span>
+<span class="tag">&lt;/script&gt;</span></pre>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">HTML</div>
+      <div class="item-title">document.write()</div>
+      <div class="item-desc">Escreve diretamente na página quando ela carrega.</div>
+      <pre><span class="tag">&lt;script&gt;</span>
+  document.<span class="fn">write</span>(<span class="str">"Olá Mundo!"</span>);
+<span class="tag">&lt;/script&gt;</span></pre>
+      <div class="note">⚠️ Se usado depois da página carregar, apaga todo o conteúdo. Prefere innerHTML.</div>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">JS</div>
+      <div class="item-title">window.alert()</div>
+      <div class="item-desc">Mostra uma caixa de aviso no browser. Bloqueia a página até clicar OK.</div>
+      <pre><span class="tag">&lt;button</span> <span class="atr">onclick</span>=<span class="val">"ola()"</span><span class="tag">&gt;</span>Clicar<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+  <span class="kw">function</span> <span class="fn">ola</span>() {
+    <span class="fn">alert</span>(<span class="str">"Olá Mundo!"</span>); <span class="cmt">// mesmo que window.alert()</span>
+  }
+<span class="tag">&lt;/script&gt;</span></pre>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">JS</div>
+      <div class="item-title">console.log()</div>
+      <div class="item-desc">Mostra informação na consola do browser. O utilizador não vê — serve para testar e depurar código.</div>
+      <pre><span class="tag">&lt;script&gt;</span>
+  <span class="kw">function</span> <span class="fn">mostrar</span>() {
+    console.<span class="fn">log</span>(<span class="str">"Olá Mundo!"</span>);
+  }
+<span class="tag">&lt;/script&gt;</span></pre>
+      <div class="note">💡 Abre a consola com F12 → separador Console.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VARIÁVEIS -->
+<div class="section variaveis">
+  <div class="section-title">📦 Variáveis / Constantes</div>
+  <div class="section-body">
+
+    <div class="item">
+      <div class="tag-badge">DECLARAÇÃO</div>
+      <div class="item-title">let e const</div>
+      <pre><span class="kw">let</span> idade = <span class="num">20</span>;   <span class="cmt">// pode mudar</span>
+idade = <span class="num">21</span>;       <span class="cmt">// funciona!</span>
+
+<span class="kw">const</span> pi = <span class="num">3.14</span>;  <span class="cmt">// não pode mudar</span>
+pi = <span class="num">5</span>;           <span class="cmt">// ERRO!</span></pre>
+      <div class="note">💡 Usa const quando o valor não muda. Usa let quando o valor muda.</div>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">REGRAS</div>
+      <div class="item-title">Identificadores / Nomes de Variáveis</div>
+      <div class="item-desc">Regras obrigatórias — se não seguires dá erro:</div>
+      <pre><span class="cmt">// ✅ Corretos</span>
+<span class="kw">let</span> nomeCompleto = <span class="str">"João"</span>;
+<span class="kw">let</span> _idade = <span class="num">20</span>;
+<span class="kw">let</span> $preco = <span class="num">10</span>;
+
+<span class="cmt">// ❌ Errados</span>
+<span class="kw">let</span> 1nome = <span class="str">"João"</span>;    <span class="cmt">// começa com número</span>
+<span class="kw">let</span> meu nome = <span class="str">"João"</span>; <span class="cmt">// tem espaço</span>
+<span class="kw">let</span> meu-nome = <span class="str">"João"</span>; <span class="cmt">// tem hífen</span></pre>
+      <div class="note">📝 Nomenclaturas: camelCase (mais usado) · snake_case · PascalCase</div>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">TIPOS</div>
+      <div class="item-title">Atribuição de Valores</div>
+      <pre><span class="kw">let</span> nome   = <span class="str">"João"</span>;              <span class="cmt">// String</span>
+<span class="kw">let</span> idade  = <span class="num">20</span>;                  <span class="cmt">// Number</span>
+<span class="kw">let</span> ativo  = <span class="kw">true</span>;               <span class="cmt">// Boolean</span>
+<span class="kw">let</span> frutas = [<span class="str">"maçã"</span>, <span class="str">"banana"</span>];  <span class="cmt">// Array</span>
+<span class="kw">let</span> pessoa = { nome: <span class="str">"João"</span>, idade: <span class="num">20</span> }; <span class="cmt">// Object</span>
+
+console.<span class="fn">log</span>(<span class="kw">typeof</span> nome); <span class="cmt">// "string"</span></pre>
+    </div>
+
+  </div>
+</div>
+
+<!-- OPERADORES -->
+<div class="section operadores">
+  <div class="section-title">➕ Operadores</div>
+  <div class="section-body">
+
+    <div class="item">
+      <div class="tag-badge">ARITMÉTICOS</div>
+      <div class="item-title">Operadores Aritméticos</div>
+      <pre><span class="kw">let</span> x = <span class="num">10</span>, y = <span class="num">3</span>;
+
+console.<span class="fn">log</span>(x <span class="op">+</span> y);  <span class="cmt">// 13  → soma</span>
+console.<span class="fn">log</span>(x <span class="op">-</span> y);  <span class="cmt">// 7   → subtração</span>
+console.<span class="fn">log</span>(x <span class="op">*</span> y);  <span class="cmt">// 30  → multiplicação</span>
+console.<span class="fn">log</span>(x <span class="op">/</span> y);  <span class="cmt">// 3.33 → divisão</span>
+console.<span class="fn">log</span>(x <span class="op">%</span> y);  <span class="cmt">// 1   → resto</span>
+console.<span class="fn">log</span>(x <span class="op">**</span> y); <span class="cmt">// 1000 → potência</span></pre>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">ATRIBUIÇÃO</div>
+      <div class="item-title">Operadores de Atribuição</div>
+      <pre><span class="kw">let</span> x = <span class="num">10</span>;
+
+x <span class="op">=</span>  <span class="num">5</span>;  <span class="cmt">// x fica 5</span>
+x <span class="op">+=</span> <span class="num">5</span>;  <span class="cmt">// x = x + 5 → 15</span>
+x <span class="op">-=</span> <span class="num">5</span>;  <span class="cmt">// x = x - 5 → 5</span>
+x <span class="op">*=</span> <span class="num">5</span>;  <span class="cmt">// x = x * 5 → 50</span>
+x <span class="op">/=</span> <span class="num">5</span>;  <span class="cmt">// x = x / 5 → 2</span>
+x <span class="op">%=</span> <span class="num">3</span>;  <span class="cmt">// x = x % 3 → 1</span></pre>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMENTÁRIOS -->
+<div class="section comentarios">
+  <div class="section-title">💬 Comentários</div>
+  <div class="section-body">
+
+    <div class="item">
+      <div class="tag-badge">LINHA ÚNICA</div>
+      <div class="item-title">// linha única</div>
+      <pre><span class="cmt">// isto é um comentário</span>
+<span class="kw">let</span> nome = <span class="str">"João"</span>; <span class="cmt">// também pode ser no fim da linha</span></pre>
+      <div class="note">Tudo depois de // é ignorado pelo browser.</div>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">MULTILINHA</div>
+      <div class="item-title">/* multilinha */</div>
+      <pre><span class="cmt">/*
+  isto é um comentário
+  com várias linhas
+*/</span>
+<span class="kw">let</span> nome = <span class="str">"João"</span>;</pre>
+      <div class="note">Útil para explicar blocos de código ou desativar várias linhas temporariamente.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FUNÇÕES -->
+<div class="section funcoes">
+  <div class="section-title">⚙️ Funções</div>
+  <div class="section-body">
+
+    <div class="item">
+      <div class="tag-badge">SINTAXE</div>
+      <div class="item-title">Declaração da Função</div>
+      <div class="item-desc">Usa a palavra <code>function</code> seguida do nome e <code>{}</code>.</div>
+      <pre><span class="kw">function</span> <span class="fn">nomeDaFuncao</span>() {
+  <span class="cmt">// código a executar</span>
+}</pre>
+      <div class="note">⚠️ A função só executa quando for invocada — nunca sozinha.</div>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">PARÂMETROS</div>
+      <div class="item-title">Parâmetros e Argumentos</div>
+      <pre><span class="cmt">// parâmetro: variável definida na função</span>
+<span class="kw">function</span> <span class="fn">ola</span>(nome, idade) {
+  <span class="fn">alert</span>(<span class="str">"Olá, "</span> + nome + <span class="str">"! Tens "</span> + idade + <span class="str">" anos."</span>);
+}
+
+<span class="cmt">// argumento: valor passado ao chamar a função</span>
+<span class="fn">ola</span>(<span class="str">"João"</span>, <span class="num">20</span>);</pre>
+      <div class="note">Parâmetro = variável na função · Argumento = valor passado na chamada.</div>
+    </div>
+
+    <div class="item">
+      <div class="tag-badge">INVOCAÇÃO</div>
+      <div class="item-title">Invocar a Função</div>
+      <pre><span class="cmt">// 1. diretamente no script</span>
+<span class="fn">ola</span>();
+
+<span class="cmt">// 2. por evento no HTML</span>
+<span class="tag">&lt;button</span> <span class="atr">onclick</span>=<span class="val">"ola()"</span><span class="tag">&gt;</span>Clica<span class="tag">&lt;/button&gt;</span>
+
+<span class="cmt">// 3. quando a página carrega</span>
+window.onload = ola;</pre>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

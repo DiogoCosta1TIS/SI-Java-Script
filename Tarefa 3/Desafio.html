@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Números</title>
+</head>
+<body>
+  <h1>Gerador de Números</h1>
+
+  <button onclick="gerarUm()">Gerar numero</button>
+  <button onclick="gerarCinco()">Gerar 5 seguidos</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function numeroAleatorio() {
+      return Math.floor(Math.random() * 100) + 1;
+    }
+
+    function getCategoria(n) {
+      if (n < 25) return "Número baixo";
+      if (n <= 40) return "Número medio";
+      return "Número alto";
+    }
+
+    function getMensagem(n) {
+      switch (n) {
+        case 7:   return "Saiu o 7! Que sorte!";
+        case 13:  return "Saiu o 13";
+        case 42:  return "Saiu o 42";
+        case 100: return "Saiu o 100";
+        default:  return "";
+      }
+    }
+
+    function gerarUm() {
+      const n = numeroAleatorio();
+      const cat = getCategoria(n);
+      const msg = getMensagem(n);
+
+      document.getElementById("resultado").innerHTML = `
+        <p>Número: <strong>${n}</strong></p>
+        <p>${cat}</p>
+        <p>${msg}</p>
+      `;
+    }
+
+    function gerarCinco() {
+      let html = "<p>5 números gerados:</p>";
+
+      for (let i = 0; i < 5; i++) {
+        const n = numeroAleatorio();
+        const cat = getCategoria(n);
+        const msg = getMensagem(n);
+        html += `<p>${n} — ${cat} ${msg}</p>`;
+      }
+
+      document.getElementById("resultado").innerHTML = html;
+    }
+  </script>
+</body>
+</html>
